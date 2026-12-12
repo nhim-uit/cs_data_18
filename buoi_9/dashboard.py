@@ -23,6 +23,13 @@ else:
     # Create separate dataset for region
     data2 = data[data["Region"].isin(region)]
 
+data3 = data2.copy()
+
+# find top 10 sales based on region
+data3 = data3.sort_values(by="Sales", ascending=False)
+st.dataframe(data3.head(10))
+
+
 # Sidebar chọn state
 state = st.sidebar.multiselect("Choose state:", options=data2["State"].unique())
 
